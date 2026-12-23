@@ -11,6 +11,7 @@ Reading files is unchanged.
 
 * local Windows 11 install, R 4.6.1, with and without shiny, miniUI and
   rstudioapi installed
+* win-builder (R-devel)
 * GitHub Actions: macOS (R release), Windows (R release), Ubuntu (R devel,
   release and oldrel-1)
 
