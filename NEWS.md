@@ -1,4 +1,4 @@
-# asciiSetupReader (development version)
+# asciiSetupReader 3.0.1
 
 * Installing asciiSetupReader no longer installs shiny, miniUI and
   rstudioapi. Only the RStudio addin, `read_ascii_setup_addin()`, uses them,
