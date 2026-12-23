@@ -2,6 +2,9 @@
 #' Launch an RStudio addin to select options for read_ascii_setup()
 #' @description
 #' Launch an RStudio addin to select options for read_ascii_setup().
+#' The addin needs the shiny, miniUI and rstudioapi packages. They are
+#' not installed with asciiSetupReader; install them with
+#' \code{install.packages(c("shiny", "miniUI", "rstudioapi"))}.
 #' @return
 #' read_ascii_setup() code to console with options based on user input
 #' @export
@@ -10,7 +13,7 @@
 #'   read_ascii_setup_addin()
 #' }
 read_ascii_setup_addin <- function() {
-
+  check_addin_packages()
 
   ui <- miniUI::miniPage(
 
@@ -82,3 +85,32 @@ read_ascii_setup_addin <- function() {
   viewer <- shiny::dialogViewer("Ascii Setup Reader")
   shiny::runGadget(ui, server, viewer = viewer)
 }
+
+# The addin needs shiny, miniUI and rstudioapi. They are in Suggests, so
+# that installing asciiSetupReader doesn't install shiny. Stops with an
+# error naming the missing ones and the line that installs them.
+check_addin_packages <- function() {
+  needed  <- c("shiny", "miniUI", "rstudioapi")
+  missing <- needed[!vapply(needed, is_installed, logical(1))]
+  if (length(missing) == 0) return(invisible(TRUE))
+
+  quoted <- paste0('"', missing, '"')
+  if (length(missing) == 1) {
+    install_line <- paste0("install.packages(", quoted, ")")
+    packages     <- paste("the", missing, "package, which is not installed.",
+                          "Install it with:")
+  } else {
+    install_line <- paste0("install.packages(c(",
+                           paste(quoted, collapse = ", "), "))")
+    packages     <- paste("the",
+                          paste(missing[-length(missing)], collapse = ", "),
+                          "and", missing[length(missing)],
+                          "packages, which are not installed.",
+                          "Install them with:")
+  }
+  abort("missing_packages", "The addin needs ", packages, "\n",
+        install_line)
+}
+
+# Whether a package is installed. A function of its own so tests can mock it.
+is_installed <- function(pkg) requireNamespace(pkg, quietly = TRUE)

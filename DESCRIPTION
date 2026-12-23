@@ -27,14 +27,14 @@ Imports:
     data.table,
     readr,
     vroom (>= 1.1.0),
-    stringr,
-    shiny (>= 0.13),
-    miniUI (>= 0.1.1),
-    rstudioapi (>= 0.5)
-Suggests: 
+    stringr
+Suggests:
     covr,
     knitr,
+    miniUI (>= 0.1.1),
     rmarkdown,
+    rstudioapi (>= 0.5),
+    shiny (>= 0.13),
     testthat (>= 3.1.7)
 VignetteBuilder: 
     knitr

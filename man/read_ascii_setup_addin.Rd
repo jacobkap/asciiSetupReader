@@ -11,6 +11,9 @@ read_ascii_setup() code to console with options based on user input
 }
 \description{
 Launch an RStudio addin to select options for read_ascii_setup().
+The addin needs the shiny, miniUI and rstudioapi packages. They are
+not installed with asciiSetupReader; install them with
+\code{install.packages(c("shiny", "miniUI", "rstudioapi"))}.
 }
 \examples{
 if (interactive()) {
